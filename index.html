@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Три бесплатные интерактивные математические игры для детей и взрослых: площадь пиццы, дроби на шоколадке и реальные скидки. Без регистрации.">
+  <meta name="theme-color" content="#fff8ee">
+  <title>Математика на каждый день — интерактивные игры</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="math.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#games">Перейти к играм</a>
+  <header class="topbar wrap">
+    <a class="brand" href="#" aria-label="Математика на каждый день, главная"><span class="brand-icon" aria-hidden="true">✹</span><span>Математика<br><strong>на каждый день</strong></span></a>
+    <nav aria-label="Игры"><a href="#pizza">Пицца</a><a href="#chocolate">Дроби</a><a href="#discounts">Скидки</a></nav>
+  </header>
+  <main id="games" class="wrap">
+    <section class="hero" aria-labelledby="main-title">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> БЕСПЛАТНО · БЕЗ РЕГИСТРАЦИИ</span>
+        <h1 id="main-title">Математика<br>вкуснее, чем <em>кажется!</em></h1>
+        <p>Пицца, шоколад и поход в магазин. Меняйте числа, пробуйте и открывайте правила сами — вместе с детьми или на уроке.</p>
+        <a class="hero-btn" href="#pizza">Начать играть <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 310 250" focusable="false">
+          <defs><radialGradient id="heroDough"><stop offset=".25" stop-color="#ffe4a0"/><stop offset="1" stop-color="#eba73c"/></radialGradient></defs>
+          <circle cx="154" cy="122" r="118" fill="#ffe5c0"/>
+          <g transform="translate(104 95) rotate(-17)">
+            <circle r="69" fill="#b46b30"/><circle r="64" fill="url(#heroDough)"/><circle r="55" fill="#d94a39"/><circle r="50" fill="#f3cf75"/>
+            <g fill="#c4533d" stroke="#b74034" stroke-width="1.5"><circle cx="-24" cy="-25" r="10"/><circle cx="24" cy="-20" r="11"/><circle cx="-17" cy="20" r="10"/><circle cx="25" cy="22" r="9"/><circle cx="1" cy="-2" r="9"/></g>
+            <g fill="#44865b"><path d="M-46 4q16-10 18 2-9 10-18-2"/><path d="M13 44q13-19 20-6-4 9-20 6"/><path d="M-3 -44q13-4 18 9-14 3-18-9"/></g>
+            <path d="M-55 0H55M0 -55V55M-39 -39L39 39M-39 39L39 -39" stroke="#b16c36" opacity=".55" fill="none" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(215 153) rotate(13)">
+            <rect x="-47" y="-55" width="94" height="112" rx="12" fill="#603721"/>
+            <g fill="#a16b42" stroke="#704429" stroke-width="3"><rect x="-39" y="-47" width="37" height="29" rx="5"/><rect x="2" y="-47" width="37" height="29" rx="5"/><rect x="-39" y="-13" width="37" height="29" rx="5"/><rect x="2" y="-13" width="37" height="29" rx="5"/><rect x="-39" y="21" width="37" height="29" rx="5"/><rect x="2" y="21" width="37" height="29" rx="5"/></g>
+          </g>
+          <g transform="translate(224 68) rotate(17)"><rect x="-42" y="-26" width="84" height="52" rx="10" fill="#378c76"/><text x="0" y="12" fill="white" text-anchor="middle" font-size="35" font-weight="800" font-family="system-ui,sans-serif">%</text></g>
+          <g fill="#e69f36"><path d="M23 27l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/><path d="M284 11l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/><circle cx="44" cy="204" r="5"/><circle cx="285" cy="218" r="5"/></g>
+        </svg>
+      </div>
+    </section>
+    <section class="game pizza" id="pizza" aria-labelledby="pizza-title">
+      <div class="game-heading"><span class="number">01</span><div><span class="topic">ГЕОМЕТРИЯ · ПЛОЩАДЬ</span><h2 id="pizza-title">Какая пицца выгоднее?</h2><p>Одна большая или две маленькие за одинаковую общую цену?</p></div></div>
+      <div class="game-body">
+        <div class="controls">
+          <label for="big">Диаметр большой пиццы <output id="big-value" for="big">32 см</output></label>
+          <input type="range" id="big" min="10" max="40" step="1" value="32">
+          <label for="small">Диаметр каждой маленькой <output id="small-value" for="small">24 см</output></label>
+          <input type="range" id="small" min="10" max="40" step="1" value="24">
+          <p class="hint"><strong>Подсказка:</strong> площадь круга S = π × r², а радиус — половина диаметра.</p>
+          <div class="preset-row"><button type="button" class="small-btn" id="pizza-example">Пример 32 / 24 см</button><button type="button" class="small-btn" id="pizza-equal">Равные диаметры</button></div>
+        </div>
+        <div class="visual" id="pizza-visual">
+          <svg id="pizza-svg" viewBox="0 0 640 205" role="img" aria-label="Пиццы с диаметрами, показанные в едином масштабе"></svg>
+          <div class="pizza-values">
+            <div class="stat"><span>1 большая</span><strong id="pizza-area-big">–</strong><small>см²</small><span class="bar"><span id="pizza-bar-big"></span></span></div>
+            <div class="stat"><span>2 маленькие</span><strong id="pizza-area-small">–</strong><small>см²</small><span class="bar"><span id="pizza-bar-small"></span></span></div>
+          </div>
+          <div id="pizza-result" class="result" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="lesson"><span aria-hidden="true">💡</span><p><strong>Почему так?</strong> Площадь зависит от квадрата радиуса. Даже небольшая разница в диаметре заметно меняет размер пиццы. В нашей задаче выгоднее получить больше площади за те же деньги.</p></div>
+    </section>
+    <section class="game chocolate" id="chocolate" aria-labelledby="chocolate-title">
+      <div class="game-heading"><span class="number">02</span><div><span class="topic">ДРОБИ · ДОЛИ</span><h2 id="chocolate-title">Раздели шоколадку</h2><p>Нажми на кусочки. Сколько ты уже выбрал от целой плитки?</p></div></div>
+      <div class="game-body">
+        <div class="controls">
+          <label for="grid-size">Размер плитки</label>
+          <select id="grid-size"><option value="2x3">2 × 3 = 6 кусочков</option><option value="2x4">2 × 4 = 8 кусочков</option><option value="3x4" selected>3 × 4 = 12 кусочков</option><option value="4x4">4 × 4 = 16 кусочков</option><option value="4x5">4 × 5 = 20 кусочков</option></select>
+          <p class="hint"><strong>Подсказка:</strong> числитель — сколько кусочков выбрали; знаменатель — сколько всего.</p>
+          <div class="preset-row"><button type="button" class="small-btn" id="half">Выбрать половину</button><button type="button" class="small-btn" id="clear-chocolate">Начать заново</button></div>
+        </div>
+        <div class="visual">
+          <div id="chocolate-grid" class="chocolate-grid" aria-label="Кусочки шоколадки"></div>
+          <div class="fraction-line" aria-live="polite">
+            <div class="fraction"><span id="numerator">0</span><span id="denominator">12</span></div>
+            <span id="fraction-equals" class="op" hidden>=</span><div class="fraction reduced" id="fraction-reduced" hidden><span id="reduced-n">0</span><span id="reduced-d">1</span></div>
+            <div class="fraction-detail"><strong id="fraction-percentage">0%</strong><span>от целой плитки</span></div>
+          </div>
+          <div id="chocolate-result" class="result" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="lesson"><span aria-hidden="true">💡</span><p><strong>Почему так?</strong> Одинаковая часть может быть записана разными дробями: 2/4 и 1/2 означают половину. Увеличьте размер плитки и проверьте это сами!</p></div>
+    </section>
+    <section class="game discounts" id="discounts" aria-labelledby="discount-title">
+      <div class="game-heading"><span class="number">03</span><div><span class="topic">ПРОЦЕНТЫ · ДЕНЬГИ</span><h2 id="discount-title">Найди настоящую скидку</h2><p>Если скидки 50% и ещё 20%, значит ли это, что мы заплатим на 70% меньше?</p></div></div>
+      <div class="game-body">
+        <div class="controls">
+          <label for="price">Первоначальная цена, ₽</label>
+          <input id="price" type="number" min="0" max="1000000" step="1" value="1000" inputmode="decimal">
+          <label for="discount-one">Первая скидка <output id="one-value" for="discount-one">50%</output></label>
+          <input id="discount-one" type="range" min="0" max="100" step="1" value="50">
+          <label for="discount-two">Вторая скидка <output id="two-value" for="discount-two">20%</output></label>
+          <input id="discount-two" type="range" min="0" max="100" step="1" value="20">
+          <div class="preset-row"><button type="button" class="small-btn" id="sale-example">Пример 50% + 20%</button><button type="button" class="small-btn" id="no-extra">Без второй скидки</button></div>
+          <p class="hint"><strong>Подсказка:</strong> вторую скидку считаем от уже сниженной цены.</p>
+        </div>
+        <div class="visual">
+          <div class="receipt" aria-live="polite">
+            <div class="receipt-title"><span>ЧЕК ПОКУПКИ</span><span aria-hidden="true">🛍️</span></div>
+            <div class="receipt-line"><span>Было</span><strong id="original-price">1 000 ₽</strong></div>
+            <div class="receipt-line"><span>После первой скидки</span><strong id="first-price">500 ₽</strong></div>
+            <div class="receipt-line total"><span>Итого</span><strong id="final-price">400 ₽</strong></div>
+            <div class="sale-tag"><span>Реальная скидка</span><strong id="effective">60%</strong></div>
+            <div class="receipt-line"><span>Экономия</span><strong id="saving">600 ₽</strong></div>
+          </div>
+          <div class="discount-bars"><span id="paid-bar"></span><span id="saved-bar"></span></div><div class="bar-legend"><span>● Платим</span><span>● Экономим</span></div>
+          <div id="discount-result" class="result" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="lesson"><span aria-hidden="true">💡</span><p><strong>Почему так?</strong> При последовательных скидках остаток цены умножается: (1 − первая скидка/100) × (1 − вторая скидка/100). Поэтому скидки нельзя просто сложить.</p></div>
+    </section>
+    <aside class="workshop"><div><span class="topic">ЕЩЁ БОЛЬШЕ ТВОРЧЕСТВА</span><strong>Хочется порадовать ребёнка?</strong><p>Персональные сказки, раскраски, открытки и другие подарки — в Волшебной мастерской.</p></div><a href="https://волшебная-мастерская.рф/" rel="noopener noreferrer">В мастерскую <span aria-hidden="true">↗</span></a></aside>
+  </main>
+  <footer class="wrap"><span>© 2027 Мария Андреева · <a href="https://github.com/mdandreeva1985/math-in-everyday-life" rel="noopener noreferrer">Исходный код · MIT</a></span><span>Без регистрации и встроенной аналитики.</span></footer>
+</body>
+</html>
